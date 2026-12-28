@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.Optional;
 
-public interface FilmeRepository extends JpaRepository<FilmeModel, Integer> {
+public interface FilmeRepository extends JpaRepository<FilmeModel, Long> {
 
     List<FilmeModel> findByNotaIMDBGreaterThanEqual(Double nota);
 

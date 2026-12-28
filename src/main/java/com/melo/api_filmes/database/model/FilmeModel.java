@@ -20,7 +20,7 @@ import lombok.*;
 public class FilmeModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
     @NotBlank
     private String titulo;
     @NotBlank

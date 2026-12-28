@@ -1,6 +1,6 @@
 package com.melo.api_filmes.dto.response;
 
-import com.melo.api_filmes.database.model.FilmeModel;
+import com.melo.api_filmes.database.model.FilmeEntity;
 
 public record FilmeResponseDto(
         Long id,
@@ -10,7 +10,7 @@ public record FilmeResponseDto(
         Double notaIMDB
 ) {
 
-    public static FilmeResponseDto fromEntity(FilmeModel filme) {
+    public static FilmeResponseDto fromEntity(FilmeEntity filme) {
         return new FilmeResponseDto(
                 filme.getId(),
                 filme.getTitulo(),

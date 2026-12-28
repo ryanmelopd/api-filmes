@@ -1,18 +1,18 @@
 package com.melo.api_filmes.database.repository;
 
-import com.melo.api_filmes.database.model.FilmeModel;
+import com.melo.api_filmes.database.model.FilmeEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 import java.util.Optional;
 
-public interface FilmeRepository extends JpaRepository<FilmeModel, Long> {
+public interface FilmeRepository extends JpaRepository<FilmeEntity, Long> {
 
-    List<FilmeModel> findByNotaIMDBGreaterThanEqual(Double nota);
+    List<FilmeEntity> findByNotaIMDBGreaterThanEqual(Double nota);
 
-    Optional<FilmeModel> findFirstByNotaIMDBIsNotNullOrderByNotaIMDBDesc();
+    Optional<FilmeEntity> findFirstByNotaIMDBIsNotNullOrderByNotaIMDBDesc();
 
-    Optional<FilmeModel> findFirstByNotaIMDBIsNotNullOrderByNotaIMDBAsc();
+    Optional<FilmeEntity> findFirstByNotaIMDBIsNotNullOrderByNotaIMDBAsc();
 
-    Optional<FilmeModel> findById(Long id);
+    Optional<FilmeEntity> findById(Long id);
 }

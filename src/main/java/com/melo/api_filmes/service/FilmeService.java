@@ -1,6 +1,6 @@
 package com.melo.api_filmes.service;
 
-import com.melo.api_filmes.database.model.FilmeModel;
+import com.melo.api_filmes.database.model.FilmeEntity;
 import com.melo.api_filmes.database.repository.FilmeRepository;
 import com.melo.api_filmes.dto.patch.FilmePatchDto;
 import com.melo.api_filmes.dto.request.FilmeRequestDto;
@@ -40,20 +40,20 @@ public class FilmeService {
     }
 
     public FilmeResponseDto listarFilmeMelhorAvaliado() {
-        FilmeModel filme = filmeRepository.findFirstByNotaIMDBIsNotNullOrderByNotaIMDBDesc()
+        FilmeEntity filme = filmeRepository.findFirstByNotaIMDBIsNotNullOrderByNotaIMDBDesc()
                 .orElseThrow(() -> new FilmeNaoEncontradoException("Nenhum filme com nota cadastrado"));
         return FilmeResponseDto.fromEntity(filme);
     }
 
     public FilmeResponseDto listarFilmePiorAvaliado() {
-        FilmeModel filme = filmeRepository.findFirstByNotaIMDBIsNotNullOrderByNotaIMDBAsc()
+        FilmeEntity filme = filmeRepository.findFirstByNotaIMDBIsNotNullOrderByNotaIMDBAsc()
                 .orElseThrow(() -> new FilmeNaoEncontradoException("Nenhum filme com nota cadastrado"));
         return FilmeResponseDto.fromEntity(filme);
     }
 
     @Transactional
     public FilmeResponseDto criarFilme(FilmeRequestDto dto) {
-        FilmeModel filme = FilmeModel.builder()
+        FilmeEntity filme = FilmeEntity.builder()
                 .titulo(dto.titulo())
                 .genero(dto.genero())
                 .anoDeLancamento(dto.anoDeLancamento())
@@ -65,7 +65,7 @@ public class FilmeService {
 
     @Transactional
     public FilmeResponseDto atualizarFilme(FilmeRequestDto dto, Long id) {
-        FilmeModel filme = buscarEntidadePorId(id);
+        FilmeEntity filme = buscarEntidadePorId(id);
 
         filme.setTitulo(dto.titulo());
         filme.setGenero(dto.genero());
@@ -77,7 +77,7 @@ public class FilmeService {
 
     @Transactional
     public FilmeResponseDto atualizarParcialmente(FilmePatchDto dto, Long id) {
-        FilmeModel filme = buscarEntidadePorId(id);
+        FilmeEntity filme = buscarEntidadePorId(id);
 
         if (dto.titulo() != null) {
             filme.setTitulo(dto.titulo());
@@ -97,11 +97,11 @@ public class FilmeService {
 
     @Transactional
     public void deletarFilme(Long id) {
-        FilmeModel filme = buscarEntidadePorId(id);
+        FilmeEntity filme = buscarEntidadePorId(id);
         filmeRepository.delete(filme);
     }
 
-    private FilmeModel buscarEntidadePorId(Long id) {
+    private FilmeEntity buscarEntidadePorId(Long id) {
         return filmeRepository.findById(id)
                 .orElseThrow(() -> new FilmeNaoEncontradoException("Filme não encontrado com id: " + id));
     }

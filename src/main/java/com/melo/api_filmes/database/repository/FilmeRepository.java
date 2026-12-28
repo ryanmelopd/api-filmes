@@ -13,4 +13,6 @@ public interface FilmeRepository extends JpaRepository<FilmeModel, Long> {
     Optional<FilmeModel> findFirstByNotaIMDBIsNotNullOrderByNotaIMDBDesc();
 
     Optional<FilmeModel> findFirstByNotaIMDBIsNotNullOrderByNotaIMDBAsc();
+
+    Optional<FilmeModel> findById(Long id);
 }

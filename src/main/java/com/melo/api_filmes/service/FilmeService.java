@@ -2,6 +2,8 @@ package com.melo.api_filmes.service;
 
 import com.melo.api_filmes.database.model.FilmeModel;
 import com.melo.api_filmes.database.repository.FilmeRepository;
+import com.melo.api_filmes.dto.patch.FilmePatchDto;
+import com.melo.api_filmes.dto.request.FilmeRequestDto;
 import com.melo.api_filmes.dto.response.FilmeResponseDto;
 import com.melo.api_filmes.exception.FilmeNaoEncontradoException;
 import lombok.RequiredArgsConstructor;
@@ -20,84 +22,86 @@ public class FilmeService {
     private final FilmeRepository filmeRepository;
 
     public List<FilmeResponseDto> listarTodos() {
-        return filmeRepository.findAll().stream()
-                .map(FilmeResponseDto::deModelo)
+        return filmeRepository
+                .findAll()
+                .stream()
+                .map(FilmeResponseDto::fromEntity)
                 .toList();
     }
 
-    public FilmeResponseDto buscarFilmePorId(Integer id) {
-        return FilmeResponseDto.deModelo(buscarEntidadePorId(id));
+    public FilmeResponseDto buscarFilmePorId(Long id) {
+        return FilmeResponseDto.fromEntity(buscarEntidadePorId(id));
     }
 
     public List<FilmeResponseDto> listarFilmesMaisBemAvaliados() {
         return filmeRepository.findByNotaIMDBGreaterThanEqual(NOTA_MINIMA_MELHORES_AVALIADOS).stream()
-                .map(FilmeResponseDto::deModelo)
+                .map(FilmeResponseDto::fromEntity)
                 .toList();
     }
 
     public FilmeResponseDto listarFilmeMelhorAvaliado() {
         FilmeModel filme = filmeRepository.findFirstByNotaIMDBIsNotNullOrderByNotaIMDBDesc()
                 .orElseThrow(() -> new FilmeNaoEncontradoException("Nenhum filme com nota cadastrado"));
-        return FilmeResponseDto.deModelo(filme);
+        return FilmeResponseDto.fromEntity(filme);
     }
 
     public FilmeResponseDto listarFilmePiorAvaliado() {
         FilmeModel filme = filmeRepository.findFirstByNotaIMDBIsNotNullOrderByNotaIMDBAsc()
                 .orElseThrow(() -> new FilmeNaoEncontradoException("Nenhum filme com nota cadastrado"));
-        return FilmeResponseDto.deModelo(filme);
+        return FilmeResponseDto.fromEntity(filme);
     }
 
     @Transactional
-    public FilmeResponseDto criarFilme(FilmeDto filmeDto) {
+    public FilmeResponseDto criarFilme(FilmeRequestDto dto) {
         FilmeModel filme = FilmeModel.builder()
-                .titulo(filmeDto.getTitulo())
-                .genero(filmeDto.getGenero())
-                .anoDeLancamento(filmeDto.getAnoDeLancamento())
-                .notaIMDB(filmeDto.getNotaIMDB())
+                .titulo(dto.titulo())
+                .genero(dto.genero())
+                .anoDeLancamento(dto.anoDeLancamento())
+                .notaIMDB(dto.notaIMDB())
                 .build();
 
-        return FilmeResponseDto.deModelo(filmeRepository.save(filme));
+        return FilmeResponseDto.fromEntity(filmeRepository.save(filme));
     }
 
     @Transactional
-    public FilmeResponseDto atualizarFilme(FilmeDto filmeDto, Integer id) {
+    public FilmeResponseDto atualizarFilme(FilmeRequestDto dto, Long id) {
         FilmeModel filme = buscarEntidadePorId(id);
 
-        filme.setTitulo(filmeDto.getTitulo());
-        filme.setGenero(filmeDto.getGenero());
-        filme.setAnoDeLancamento(filmeDto.getAnoDeLancamento());
-        filme.setNotaIMDB(filmeDto.getNotaIMDB());
+        filme.setTitulo(dto.titulo());
+        filme.setGenero(dto.genero());
+        filme.setAnoDeLancamento(dto.anoDeLancamento());
+        filme.setNotaIMDB(dto.notaIMDB());
 
-        return FilmeResponseDto.deModelo(filmeRepository.save(filme));
+        return FilmeResponseDto.fromEntity(filmeRepository.save(filme));
     }
 
     @Transactional
-    public FilmeResponseDto atualizarParcialmente(FilmePatchDto filmeDto, Integer id) {
+    public FilmeResponseDto atualizarParcialmente(FilmePatchDto dto, Long id) {
         FilmeModel filme = buscarEntidadePorId(id);
 
-        if (filmeDto.getTitulo() != null) {
-            filme.setTitulo(filmeDto.getTitulo());
+        if (dto.titulo() != null) {
+            filme.setTitulo(dto.titulo());
         }
-        if (filmeDto.getGenero() != null) {
-            filme.setGenero(filmeDto.getGenero());
+        if (dto.genero() != null) {
+            filme.setGenero(dto.genero());
         }
-        if (filmeDto.getAnoDeLancamento() != null) {
-            filme.setAnoDeLancamento(filmeDto.getAnoDeLancamento());
+        if (dto.anoDeLancamento() != null) {
+            filme.setAnoDeLancamento(dto.anoDeLancamento());
         }
-        if (filmeDto.getNotaIMDB() != null) {
-            filme.setNotaIMDB(filmeDto.getNotaIMDB());
+        if (dto.notaIMDB() != null) {
+            filme.setNotaIMDB(dto.notaIMDB());
         }
 
-        return FilmeResponseDto.deModelo(filmeRepository.save(filme));
+        return FilmeResponseDto.fromEntity(filmeRepository.save(filme));
     }
 
     @Transactional
-    public void deletarFilme(Integer id) {
+    public void deletarFilme(Long id) {
         FilmeModel filme = buscarEntidadePorId(id);
         filmeRepository.delete(filme);
     }
 
-    private FilmeModel buscarEntidadePorId(Integer id) {
+    private FilmeModel buscarEntidadePorId(Long id) {
         return filmeRepository.findById(id)
                 .orElseThrow(() -> new FilmeNaoEncontradoException("Filme não encontrado com id: " + id));
     }

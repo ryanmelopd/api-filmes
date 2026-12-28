@@ -1,8 +1,6 @@
 package com.melo.api_filmes.controller;
 
-import com.melo.api_filmes.dto.FilmeDto;
-import com.melo.api_filmes.dto.FilmePatchDto;
-import com.melo.api_filmes.dto.FilmeResponseDto;
+import com.melo.api_filmes.dto.response.FilmeResponseDto;
 import com.melo.api_filmes.service.FilmeService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

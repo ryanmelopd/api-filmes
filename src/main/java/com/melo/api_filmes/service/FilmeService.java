@@ -2,9 +2,7 @@ package com.melo.api_filmes.service;
 
 import com.melo.api_filmes.database.model.FilmeModel;
 import com.melo.api_filmes.database.repository.FilmeRepository;
-import com.melo.api_filmes.dto.FilmeDto;
-import com.melo.api_filmes.dto.FilmePatchDto;
-import com.melo.api_filmes.dto.FilmeResponseDto;
+import com.melo.api_filmes.dto.response.FilmeResponseDto;
 import com.melo.api_filmes.exception.FilmeNaoEncontradoException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

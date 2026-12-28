@@ -1,5 +1,7 @@
 package com.melo.api_filmes.controller;
 
+import com.melo.api_filmes.dto.patch.FilmePatchDto;
+import com.melo.api_filmes.dto.request.FilmeRequestDto;
 import com.melo.api_filmes.dto.response.FilmeResponseDto;
 import com.melo.api_filmes.service.FilmeService;
 import jakarta.validation.Valid;
@@ -21,7 +23,7 @@ public class FilmeController {
     }
 
     @GetMapping("/{id}")
-    public FilmeResponseDto buscarPorId(@PathVariable Integer id) {
+    public FilmeResponseDto buscarPorId(@PathVariable Long id) {
         return filmeService.buscarFilmePorId(id);
     }
 
@@ -42,23 +44,23 @@ public class FilmeController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public FilmeResponseDto criarFilme(@Valid @RequestBody FilmeDto filmeDto) {
-        return filmeService.criarFilme(filmeDto);
+    public FilmeResponseDto criarFilme(@Valid @RequestBody FilmeRequestDto dto) {
+        return filmeService.criarFilme(dto);
     }
 
     @PutMapping("/{id}")
-    public FilmeResponseDto atualizarFilme(@PathVariable Integer id, @Valid @RequestBody FilmeDto filmeDto) {
-        return filmeService.atualizarFilme(filmeDto, id);
+    public FilmeResponseDto atualizarFilme(@PathVariable Long id, @Valid @RequestBody FilmeRequestDto dto) {
+        return filmeService.atualizarFilme(dto, id);
     }
 
     @PatchMapping("/{id}")
-    public FilmeResponseDto atualizarParcialmente(@PathVariable Integer id, @Valid @RequestBody FilmePatchDto filmeDto) {
-        return filmeService.atualizarParcialmente(filmeDto, id);
+    public FilmeResponseDto atualizarParcialmente(@PathVariable Long id, @Valid @RequestBody FilmePatchDto dto) {
+        return filmeService.atualizarParcialmente(dto, id);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deletarFilme(@PathVariable Integer id) {
+    public void deletarFilme(@PathVariable Long id) {
         filmeService.deletarFilme(id);
     }
 }
